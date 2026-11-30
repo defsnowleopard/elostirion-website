@@ -117,33 +117,7 @@ header{background:rgba(16,17,15,.72)}
 .hero-bottom .ui-arrow,footer .ui-arrow{width:17px;height:17px}
 
 /* Elostirion chat — standalone demo; replace the local responder when integrating GHL. */
-#elo-chat{position:fixed;z-index:80;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));font-family:Manrope,Arial,sans-serif;color:var(--paper);font-size:14px}
-#elo-chat [hidden]{display:none!important}
-#elo-chat button{font:inherit}
-#elo-chat-launch{display:flex;align-items:center;gap:10px;margin-left:auto;border:0;background:var(--lime);color:var(--ink);padding:15px 19px;font-weight:700;box-shadow:0 8px 30px #0007;transition:transform .25s,background .25s}
-#elo-chat-launch:hover{transform:translateY(-3px);background:#d2f56a}
-#elo-chat-launch svg,#elo-chat-close svg,#elo-chat-send svg{width:21px;height:21px;display:block;flex:none}
-#elo-chat-panel{width:min(370px,calc(100vw - 32px));height:min(505px,calc(100vh - 105px));height:min(505px,calc(100dvh - 105px));min-height:0;display:flex;flex-direction:column;margin-bottom:12px;background:#151813;border:1px solid #ffffff29;box-shadow:0 20px 70px #000a;overflow:hidden;animation:elo-chat-in .32s cubic-bezier(.2,.75,.2,1)}
-@keyframes elo-chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.elo-chat-head{padding:18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff1c;flex:none}
-.elo-chat-mark{width:32px;height:35px;flex:none}
-.elo-chat-title{font-family:'Space Grotesk',Manrope,Arial,sans-serif;font-size:19px;line-height:1.15;font-weight:600;margin:0;letter-spacing:-.04em}
-.elo-chat-sub{font-size:11px;color:#b8bcb0;margin-top:4px}
-#elo-chat-close{margin-left:auto;color:var(--paper);background:transparent;border:0;padding:6px}
-#elo-chat-log{padding:16px;overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.elo-message{max-width:91%;padding:11px 13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:#ffffff0c;border:1px solid #ffffff15;align-self:flex-start}
-.elo-message.user{align-self:flex-end;background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.elo-chat-actions{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;flex:none}
-#elo-chat .elo-chat-actions button,#elo-chat .elo-action{border:1px solid #b3df2760;color:var(--lime);background:transparent;padding:8px 10px;font-size:12px;text-align:left;line-height:1.35;transition:background .2s,color .2s}
-#elo-chat .elo-chat-actions button:hover,#elo-chat .elo-action:hover{background:var(--lime);color:var(--ink)}
-#elo-chat .elo-action{display:block;margin-top:9px;width:fit-content;max-width:100%}
-#elo-chat-form{display:flex;gap:8px;align-items:center;padding:11px 13px;border-top:1px solid #ffffff1c;flex:none}
-#elo-chat-input{width:100%;min-width:0;background:#10110f;color:var(--paper);border:1px solid #ffffff2b;padding:11px;font-size:16px;border-radius:0}
-#elo-chat-send{background:var(--lime);color:var(--ink);border:0;width:42px;height:42px;display:grid;place-items:center;flex:none}
-.elo-chat-note{font-size:10px;color:#b8bcb0;margin:0;padding:0 14px 12px;line-height:1.4;flex:none}
-@media(max-width:540px){#elo-chat{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}#elo-chat-launch{padding:12px 15px}#elo-chat-panel{width:min(370px,calc(100vw - 24px));height:min(490px,calc(100dvh - 85px))}}
-@media(prefers-reduced-motion:reduce){#elo-chat-panel{animation:none}#elo-chat-launch,#elo-chat .elo-action{transition:none}}
-body.motion-off #elo-chat-panel{animation:none}
+
 
 /* Search system: accessible, local-only indexes; no third-party search dependency. */
 .search-icon{display:block;width:20px;height:20px;flex:none}
@@ -217,32 +191,7 @@ body.motion-off #global-search-dialog[open],body.motion-off #case-results .case-
 .case-search-tools select{transition:border-color .25s,background .25s}
 .case-search-tools select:hover{border-color:#b3df2780}
 #case-count.count-change{animation:elo-ui-rise .28s ease both}
-#elo-chat-launch{position:relative;isolation:isolate;overflow:visible;transform-origin:100% 100%;animation:elo-launch-in .7s cubic-bezier(.16,1,.3,1) .6s backwards}
-#elo-chat-launch::after{content:"";position:absolute;inset:-1px;border:1px solid var(--lime);pointer-events:none;opacity:0;animation:elo-launch-ring 1.35s ease-out 1.3s 2}
-#elo-chat-launch[aria-expanded="true"]::after{animation:none}
-@keyframes elo-launch-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes elo-launch-ring{0%{opacity:.48;transform:scale(1)}100%{opacity:0;transform:scale(1.13,1.35)}}
-#elo-chat-launch svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}
-#elo-chat-launch[aria-expanded="true"] svg{transform:rotate(-12deg) scale(.9)}
-#elo-chat-launch:hover svg{transform:translateY(-2px) rotate(-8deg)}
-#elo-chat-panel{transform-origin:100% 100%;animation:elo-chat-assemble .5s cubic-bezier(.16,1,.3,1) both}
-#elo-chat-panel.chat-closing{animation:elo-chat-disassemble .22s ease-in both;pointer-events:none}
-@keyframes elo-chat-assemble{from{opacity:0;transform:translate(10px,24px) scale(.88);clip-path:inset(24% 0 0 22%)}to{opacity:1;transform:none;clip-path:inset(0)}}
-@keyframes elo-chat-disassemble{to{opacity:0;transform:translateY(14px) scale(.95)}}
-#elo-chat-panel:not([hidden]) .elo-chat-head{animation:elo-ui-rise .45s cubic-bezier(.16,1,.3,1) .10s both}
-#elo-chat-panel:not([hidden]) .elo-chat-actions button{animation:elo-ui-rise .45s cubic-bezier(.16,1,.3,1) calc(150ms + var(--chip-index,0)*55ms) both}
-#elo-chat-panel:not([hidden]) #elo-chat-form{animation:elo-ui-rise .45s cubic-bezier(.16,1,.3,1) .23s both}
-.elo-chat-mark{animation:elo-mark-in .6s cubic-bezier(.16,1,.3,1) .1s backwards}
-@keyframes elo-mark-in{from{opacity:0;transform:scale(.65) rotate(-12deg)}to{opacity:1;transform:none}}
-.elo-message.message-new{animation:elo-msg-in .36s cubic-bezier(.16,1,.3,1) both;transform-origin:0 100%}
-.elo-message.user.message-new{transform-origin:100% 100%}
-@keyframes elo-msg-in{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
-#elo-chat-send svg{transition:transform .28s cubic-bezier(.16,1,.3,1)}
-#elo-chat-send:hover svg{transform:translateX(3px)}
-#elo-chat button:disabled{opacity:.5;cursor:default}
-.elo-typing{display:flex;align-items:center;gap:6px;min-height:38px}
-.elo-typing span{width:6px;height:6px;background:var(--lime);display:block;animation:elo-dot 0.8s ease-in-out infinite alternate;animation-delay:calc(var(--dot,0)*120ms)}
-@keyframes elo-dot{from{opacity:.35;transform:translateY(1px)}to{opacity:1;transform:translateY(-3px)}}
+
 @media(prefers-reduced-motion:reduce){
  #global-search-dialog[open],#global-search-dialog[open]::backdrop,#global-search-dialog[open] .global-search-head,#global-search-dialog[open] .search-input-wrap,.global-search-result,#case-results .case-row.search-enter,#case-count,#elo-chat-launch,#elo-chat-launch::after,#elo-chat-panel,#elo-chat-panel:not([hidden]) .elo-chat-head,#elo-chat-panel:not([hidden]) .elo-chat-actions button,#elo-chat-panel:not([hidden]) #elo-chat-form,.elo-chat-mark,.elo-message.message-new,.elo-typing span{animation:none!important}
  #global-search-toggle .search-icon,.global-search-result,.global-search-result svg,#global-search-close svg,#elo-chat-close svg,#elo-chat-launch svg,#elo-chat-send svg,.search-input-wrap::after{transition:none!important;transform:none!important}
@@ -458,7 +407,7 @@ header .brand{flex:0 0 auto;white-space:nowrap;line-height:1.15}header .brand .m
 .case-preview:hover,.case-preview:focus-visible{color:var(--lime)}
 .case-detail-actions{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 .case-detail-actions #case-detail-full{padding:0}
-</style></head><body><a class="skip" href="#main">Skip to content</a>
+</style><link rel="stylesheet" href="assets/chatbot.css?v=1"><script defer src="assets/chatbot.js?v=1"></script></head><body><a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="logo" viewBox="0 0 100 108"><g fill="currentColor"><path d="M0 25h25v25H0zM30 25h25v25H30zM0 55h25v25H0zM30 55h25v25H30zM60 55h25v25H60zM0 85h25v23H0zM30 85h25v23H30zM60 85h25v23H60z"></path></g><path d="M60 0h39v41H60z" fill="#b3df27"></path></symbol></svg>
 <div aria-hidden="true" class="motion-backdrop"><canvas id="hero-field"></canvas></div>
 <header><div class="shell"><nav aria-label="Main navigation"><a aria-label="Elostirion LLC home" class="brand" href="#home"><svg aria-hidden="true" class="mark"><use href="#logo"></use></svg><span class="wordmark">ELOSTIRION<small> LLC</small></span></a><button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu">Menu ☰</button><div class="links" id="navlinks"><div class="service-nav"><button type="button" class="service-nav-toggle" id="service-nav-toggle" aria-expanded="false" aria-controls="service-nav-panel">Service Offerings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><div id="service-nav-panel" class="service-nav-panel" hidden><a href="services/custom-crm/" style="--service-item:0"><span>Custom CRM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="services/sales-consulting/" style="--service-item:1"><span>Sales Consulting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="services/websites-and-application-development/" style="--service-item:2"><span>Websites and Application Development</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="services/build-your-own-tech-package/" style="--service-item:3"><span>Build Your Own Tech Package</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="services/digital-literacy-and-ai-training/" style="--service-item:4"><span>Digital Literacy &amp; AI Training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div></div><div class="extra-nav"><button type="button" class="service-nav-toggle" id="customers-nav-toggle" aria-expanded="false" aria-controls="customers-nav-panel">Our Customers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="service-nav-panel" id="customers-nav-panel" hidden><a href="our-customers/" style="--service-item:0"><span>Our Customers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="our-customers/case-studies/" style="--service-item:1"><span>Case Studies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="our-customers/reviews/" style="--service-item:2"><span>Reviews</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div></div><div class="extra-nav"><button type="button" class="service-nav-toggle" id="team-nav-toggle" aria-expanded="false" aria-controls="team-nav-panel">Our Team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="service-nav-panel" id="team-nav-panel" hidden><a href="our-team/" style="--service-item:0"><span>Meet the Team</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="our-team/careers/" style="--service-item:1"><span>Careers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div></div><a href="pricing.html">Pricing</a><div class="contact-nav"><button type="button" class="service-nav-toggle" id="contact-nav-toggle" aria-expanded="false" aria-controls="contact-nav-panel">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><div id="contact-nav-panel" class="service-nav-panel" hidden><a href="#contact" style="--service-item:0"><span>Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a href="contact/faqs/" style="--service-item:1"><span>Frequently asked questions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div></div></div><button id="global-search-toggle" type="button" aria-label="Search website" aria-haspopup="dialog" aria-controls="global-search-dialog"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span></button></nav></div></header>
@@ -577,110 +526,7 @@ if('IntersectionObserver' in window){
  });
 }
 </script>
-<aside id="elo-chat" aria-label="Elostirion website assistant">
-  <section id="elo-chat-panel" aria-labelledby="elo-chat-title" hidden>
-    <div class="elo-chat-head">
-      <svg class="elo-chat-mark" aria-hidden="true"><use href="#logo"></use></svg>
-      <div><h2 class="elo-chat-title" id="elo-chat-title">Elostirion Assistant</h2><div class="elo-chat-sub">Interactive demo · Automated guide</div></div>
-      <button id="elo-chat-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div id="elo-chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
-    <div class="elo-chat-actions" aria-label="Suggested questions">
-      <button type="button" data-topic="Custom CRM">Custom CRM</button>
-      <button type="button" data-topic="Sales consulting">Sales consulting</button>
-      <button type="button" data-topic="Web and app development">Web &amp; apps</button>
-      <button type="button" data-topic="Talk to the team">Talk to the team</button>
-    </div>
-    <form id="elo-chat-form">
-      <input id="elo-chat-input" aria-label="Ask about our services" placeholder="Ask a question…" maxlength="350" autocomplete="off" />
-      <button id="elo-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
-    </form>
-    <p class="elo-chat-note">Demo only. Messages stay in this tab. Please do not share personal information.</p>
-  </section>
-  <button id="elo-chat-launch" type="button" aria-expanded="false" aria-controls="elo-chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.7-4A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h8"/></svg><span>Let's chat</span></button>
-</aside>
-<script>
-(function(){
-  'use strict';
-  const root=document.getElementById('elo-chat'), panel=root.querySelector('#elo-chat-panel'), launcher=root.querySelector('#elo-chat-launch'), close=root.querySelector('#elo-chat-close'), log=root.querySelector('#elo-chat-log'), form=root.querySelector('#elo-chat-form'), input=root.querySelector('#elo-chat-input');
-  const contact={label:'Open contact form',target:'contact'};
-  const services={
-    crm:{label:'Explore Custom CRM',url:'services/custom-crm/',service:'Custom CRM'},
-    sales:{label:'Explore sales consulting',url:'services/sales-consulting/',service:'Sales Consulting'},
-    web:{label:'Explore websites & applications',url:'services/websites-and-application-development/',service:'Websites and Application Development'}
-  };
-  let started=false, closeTimer=0, pending=false;
-  const noMotion=()=>document.body.classList.contains('motion-off')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const chips=[...root.querySelectorAll('[data-topic]')];
-  chips.forEach((chip,i)=>chip.style.setProperty('--chip-index',i));
-  const launcherLabel=launcher.querySelector('span');
-  function setOpen(open,focus=true){
-    clearTimeout(closeTimer);panel.classList.remove('chat-closing');
-    launcher.setAttribute('aria-expanded',String(open));launcherLabel.textContent=open?'Close chat':"Let's chat";
-    if(open){
-      panel.inert=false;panel.hidden=false;
-      if(!started){started=true;message('Welcome to Elostirion. I’m the automated website guide. Choose a service or ask me a question.',false);}
-      if(focus)close.focus({preventScroll:true});
-    }else{
-      if(focus||panel.contains(document.activeElement))launcher.focus({preventScroll:true});
-      panel.inert=true;
-      if(noMotion()||panel.hidden){panel.hidden=true;}
-      else{panel.classList.add('chat-closing');closeTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove('chat-closing');},220);}
-    }
-  }
-  function message(value,user,actions=[]){
-    const el=document.createElement('div');el.className='elo-message message-new'+(user?' user':'');
-    const content=document.createElement('span');content.textContent=value;el.append(content);
-    actions.forEach(action=>{
-      const a=document.createElement('a');a.href=action.url||'#'+action.target;a.className='elo-action';a.textContent=action.label;
-      a.addEventListener('click',()=>{if(action.service){const select=document.getElementById('service-select');if(select)select.value=action.service;}setOpen(false,false);});
-      el.append(a);
-    });
-    log.append(el);log.scrollTop=log.scrollHeight;
-  }
-  // Integration seam: replace this local responder with a server-side GHL integration
-  // or the approved GHL widget. Never put API credentials in public HTML.
-  async function respondLocally(question){
-    const q=question.toLowerCase().trim();
-    if(/\b(faqs?|frequently asked questions|common questions|onboarding)\b/.test(q))return {text:'Explore our frequently asked questions for answers about services, pricing, onboarding and technology.',actions:[{label:'View FAQs',url:'contact/faqs/'},contact]};
-    if(/\b(price|pricing|cost|budget|quote|rates?|how much|estimate)\b/.test(q))return {text:'Explore our indicative monthly pricing packages, from Foundation through Enterprise. Final scope and pricing are subject to agreement.',actions:[{label:'Explore pricing',url:'pricing.html'},{label:'Pricing FAQs',url:'contact/faqs/#topic-pricing'},contact]};
-    if(/\b(human|person|support|contact|book|meeting|call|appointment|email|phone|talk|help desk)\b/.test(q))return {text:'You can find the project inquiry form below. This demo does not send messages or connect to live staff yet.',actions:[contact]};
-    const results=[];
-    if(/\b(crm|automation|automate|integrations?|pipeline|workflows?|database)\b/.test(q))results.push(services.crm);
-    if(/\b(sales|consulting|leads?|conversion|growth|strategy)\b/.test(q))results.push(services.sales);
-    if(/\b(websites?|web|apps?|applications?|development|software|design|build)\b/.test(q))results.push(services.web);
-    if(results.length)return {text:results.length>1?'Here are the relevant service areas. You can explore them or open the project inquiry form.':results[0]===services.crm?'Custom CRM is one of our service areas. Explore the section for the website concept, or open a project inquiry.':results[0]===services.sales?'Sales consulting is one of our service areas. Explore the section or open a project inquiry.':'Websites and Application Development is one of our service areas. Explore the section or open a project inquiry.',actions:[...results,{...contact,service:results.length===1?results[0].service:undefined}]};
-    if(/\b(case studies|portfolio|examples|work|projects)\b/.test(q))return {text:'You can find the case study layout here. The content is currently illustrative.',actions:[{label:'View case studies',url:'our-customers/case-studies/'}]};
-    if(/\b(reviews?|testimonials?|feedback)\b/.test(q))return {text:'The website includes a review section. Testimonials are samples for this design demo.',actions:[{label:'View reviews',url:'our-customers/reviews/'}]};
-    if(/\b(careers?|jobs?|hiring|employment)\b/.test(q))return {text:'Explore our careers page. The current role descriptions are draft placeholders, not open vacancies.',actions:[{label:'Explore careers',url:'our-team/careers/'}]};
-    if(/\b(team|staff|people|employees)\b/.test(q))return {text:'You can explore the team gallery. The portraits and bios are placeholders for now.',actions:[{label:'Meet the team',url:'our-team/'}]};
-    return {text:'I can help you navigate Custom CRM, Sales Consulting, Websites and Application Development, our team, reviews, and the contact form. I’m a demo guide, so I can’t answer every question yet.',actions:[{label:'View FAQs',url:'contact/faqs/'},contact]};
-  }
-  async function send(value){
-    const question=value.trim().slice(0,350);if(!question||pending)return;
-    pending=true;message(question,true);input.value='';
-    const sendButton=root.querySelector('#elo-chat-send');sendButton.disabled=true;chips.forEach(b=>b.disabled=true);
-    let typing=null;
-    if(!noMotion()){
-      typing=document.createElement('div');typing.className='elo-message elo-typing';typing.setAttribute('aria-hidden','true');
-      for(let i=0;i<3;i++){const dot=document.createElement('span');dot.style.setProperty('--dot',i);typing.append(dot);}
-      log.append(typing);log.scrollTop=log.scrollHeight;
-    }
-    try{
-      const reply=await respondLocally(question);
-      if(typing)await new Promise(resolve=>setTimeout(resolve,360));
-      if(typing)typing.remove();
-      message(reply.text,false,reply.actions||[]);
-    }catch{if(typing)typing.remove();message('I couldn’t answer that. You can use the contact section.',false,[contact]);}
-    finally{pending=false;sendButton.disabled=false;chips.forEach(b=>b.disabled=false);}
-  }
-  launcher.addEventListener('click',()=>setOpen(launcher.getAttribute('aria-expanded')!=='true'));
-  close.addEventListener('click',()=>setOpen(false));
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&launcher.getAttribute('aria-expanded')==='true'){e.stopPropagation();setOpen(false);}});
-  form.addEventListener('submit',e=>{e.preventDefault();send(input.value);});
-  root.querySelectorAll('[data-topic]').forEach(btn=>btn.addEventListener('click',()=>send(btn.dataset.topic)));
-})();
-</script>
+
 
 <dialog id="case-detail-dialog" aria-labelledby="case-detail-title"><div class="case-detail-inner"><div class="case-detail-top"><span>Sample case study</span><button id="case-detail-close" type="button" aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="case-detail-art" class="case-art" aria-hidden="true"></div><div class="case-tags" id="case-detail-tags"></div><h2 id="case-detail-title"></h2><p id="case-detail-body"></p><div class="case-detail-actions"><a id="case-detail-full" class="directory-link" href="our-customers/case-studies/">View full case study <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a><a id="case-detail-contact" href="#contact">Discuss a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div></div></dialog>
 <dialog id="global-search-dialog" aria-labelledby="global-search-title"><div class="global-search-inner">

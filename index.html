@@ -115,6 +115,35 @@ header{background:rgba(16,17,15,.72)}
 .submit .ui-arrow{width:21px;height:21px}
 .contact-link .ui-arrow{width:16px;height:16px}
 .hero-bottom .ui-arrow,footer .ui-arrow{width:17px;height:17px}
+
+/* Elostirion chat — standalone demo; replace the local responder when integrating GHL. */
+#elo-chat{position:fixed;z-index:80;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));font-family:Manrope,Arial,sans-serif;color:var(--paper);font-size:14px}
+#elo-chat [hidden]{display:none!important}
+#elo-chat button{font:inherit}
+#elo-chat-launch{display:flex;align-items:center;gap:10px;margin-left:auto;border:0;background:var(--lime);color:var(--ink);padding:15px 19px;font-weight:700;box-shadow:0 8px 30px #0007;transition:transform .25s,background .25s}
+#elo-chat-launch:hover{transform:translateY(-3px);background:#d2f56a}
+#elo-chat-launch svg,#elo-chat-close svg,#elo-chat-send svg{width:21px;height:21px;display:block;flex:none}
+#elo-chat-panel{width:min(370px,calc(100vw - 32px));height:min(505px,calc(100vh - 105px));height:min(505px,calc(100dvh - 105px));min-height:0;display:flex;flex-direction:column;margin-bottom:12px;background:#151813;border:1px solid #ffffff29;box-shadow:0 20px 70px #000a;overflow:hidden;animation:elo-chat-in .32s cubic-bezier(.2,.75,.2,1)}
+@keyframes elo-chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.elo-chat-head{padding:18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff1c;flex:none}
+.elo-chat-mark{width:32px;height:35px;flex:none}
+.elo-chat-title{font-family:'Space Grotesk',Manrope,Arial,sans-serif;font-size:19px;line-height:1.15;font-weight:600;margin:0;letter-spacing:-.04em}
+.elo-chat-sub{font-size:11px;color:#b8bcb0;margin-top:4px}
+#elo-chat-close{margin-left:auto;color:var(--paper);background:transparent;border:0;padding:6px}
+#elo-chat-log{padding:16px;overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.elo-message{max-width:91%;padding:11px 13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:#ffffff0c;border:1px solid #ffffff15;align-self:flex-start}
+.elo-message.user{align-self:flex-end;background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.elo-chat-actions{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;flex:none}
+#elo-chat .elo-chat-actions button,#elo-chat .elo-action{border:1px solid #b3df2760;color:var(--lime);background:transparent;padding:8px 10px;font-size:12px;text-align:left;line-height:1.35;transition:background .2s,color .2s}
+#elo-chat .elo-chat-actions button:hover,#elo-chat .elo-action:hover{background:var(--lime);color:var(--ink)}
+#elo-chat .elo-action{display:block;margin-top:9px;width:fit-content;max-width:100%}
+#elo-chat-form{display:flex;gap:8px;align-items:center;padding:11px 13px;border-top:1px solid #ffffff1c;flex:none}
+#elo-chat-input{width:100%;min-width:0;background:#10110f;color:var(--paper);border:1px solid #ffffff2b;padding:11px;font-size:16px;border-radius:0}
+#elo-chat-send{background:var(--lime);color:var(--ink);border:0;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.elo-chat-note{font-size:10px;color:#b8bcb0;margin:0;padding:0 14px 12px;line-height:1.4;flex:none}
+@media(max-width:540px){#elo-chat{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}#elo-chat-launch{padding:12px 15px}#elo-chat-panel{width:min(370px,calc(100vw - 24px));height:min(490px,calc(100dvh - 85px))}}
+@media(prefers-reduced-motion:reduce){#elo-chat-panel{animation:none}#elo-chat-launch,#elo-chat .elo-action{transition:none}}
+body.motion-off #elo-chat-panel{animation:none}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="logo" viewBox="0 0 100 108"><g fill="currentColor"><path d="M0 25h25v25H0zM30 25h25v25H30zM0 55h25v25H0zM30 55h25v25H30zM60 55h25v25H60zM0 85h25v23H0zM30 85h25v23H30zM60 85h25v23H60z"></path></g><path d="M60 0h39v41H60z" fill="#b3df27"></path></symbol></svg>
 <div aria-hidden="true" class="motion-backdrop"><canvas id="hero-field"></canvas></div>
@@ -217,4 +246,81 @@ if('IntersectionObserver' in window){
    nodes.forEach(node=>{const frag=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(document.createTextNode(w));return}const wrap=document.createElement('span'),inner=document.createElement('span');wrap.className='word-reveal';wrap.setAttribute('aria-hidden','true');wrap.style.setProperty('--word-delay',`${Math.min(n++,8)*65}ms`);inner.textContent=w;wrap.append(inner);frag.append(wrap)});node.replaceWith(frag)});headingObserver.observe(h);
  });
 }
-</script></body></html>
+</script>
+<aside id="elo-chat" aria-label="Elostirion website assistant">
+  <section id="elo-chat-panel" aria-labelledby="elo-chat-title" hidden>
+    <div class="elo-chat-head">
+      <svg class="elo-chat-mark" aria-hidden="true"><use href="#logo"></use></svg>
+      <div><h2 class="elo-chat-title" id="elo-chat-title">Elostirion Assistant</h2><div class="elo-chat-sub">Interactive demo · Automated guide</div></div>
+      <button id="elo-chat-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="elo-chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
+    <div class="elo-chat-actions" aria-label="Suggested questions">
+      <button type="button" data-topic="Custom CRM">Custom CRM</button>
+      <button type="button" data-topic="Sales consulting">Sales consulting</button>
+      <button type="button" data-topic="Web and app development">Web &amp; apps</button>
+      <button type="button" data-topic="Talk to the team">Talk to the team</button>
+    </div>
+    <form id="elo-chat-form">
+      <input id="elo-chat-input" aria-label="Ask about our services" placeholder="Ask a question…" maxlength="350" autocomplete="off" />
+      <button id="elo-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <p class="elo-chat-note">Demo only. Messages stay in this tab. Please do not share personal information.</p>
+  </section>
+  <button id="elo-chat-launch" type="button" aria-expanded="false" aria-controls="elo-chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.7-4A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h8"/></svg><span>Let's chat</span></button>
+</aside>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('elo-chat'), panel=root.querySelector('#elo-chat-panel'), launcher=root.querySelector('#elo-chat-launch'), close=root.querySelector('#elo-chat-close'), log=root.querySelector('#elo-chat-log'), form=root.querySelector('#elo-chat-form'), input=root.querySelector('#elo-chat-input');
+  const contact={label:'Open contact form',target:'contact'};
+  const services={
+    crm:{label:'Explore Custom CRM',target:'custom-crm',service:'Custom CRM'},
+    sales:{label:'Explore sales consulting',target:'sales-consulting',service:'Sales Consulting'},
+    web:{label:'Explore websites & applications',target:'development',service:'Websites and Application Development'}
+  };
+  let started=false;
+  function setOpen(open,focus=true){
+    panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));
+    if(open&&!started){started=true;message('Welcome to Elostirion. I’m the automated website guide. Choose a service or ask me a question.',false);}
+    if(focus)(open?close:launcher).focus({preventScroll:true});
+  }
+  function message(value,user,actions=[]){
+    const el=document.createElement('div');el.className='elo-message'+(user?' user':'');
+    const content=document.createElement('span');content.textContent=value;el.append(content);
+    actions.forEach(action=>{
+      const a=document.createElement('a');a.href='#'+action.target;a.className='elo-action';a.textContent=action.label;
+      a.addEventListener('click',()=>{if(action.service){const select=document.getElementById('service-select');if(select)select.value=action.service;}setOpen(false,false);});
+      el.append(a);
+    });
+    log.append(el);log.scrollTop=log.scrollHeight;
+  }
+  // Integration seam: replace this local responder with a server-side GHL integration
+  // or the approved GHL widget. Never put API credentials in public HTML.
+  async function respondLocally(question){
+    const q=question.toLowerCase().trim();
+    if(/\b(price|pricing|cost|budget|quote|rates?|how much|estimate)\b/.test(q))return {text:'Pricing has not been published in this demo. Share your project requirements with the team through the contact section when the production form is connected.',actions:[contact]};
+    if(/\b(human|person|support|contact|book|meeting|call|appointment|email|phone|talk|help desk)\b/.test(q))return {text:'You can find the project inquiry form below. This demo does not send messages or connect to live staff yet.',actions:[contact]};
+    const results=[];
+    if(/\b(crm|automation|automate|integrations?|pipeline|workflows?|database)\b/.test(q))results.push(services.crm);
+    if(/\b(sales|consulting|leads?|conversion|growth|strategy)\b/.test(q))results.push(services.sales);
+    if(/\b(websites?|web|apps?|applications?|development|software|design|build)\b/.test(q))results.push(services.web);
+    if(results.length)return {text:results.length>1?'Here are the relevant service areas. You can explore them or open the project inquiry form.':results[0]===services.crm?'Custom CRM is one of our service areas. Explore the section for the website concept, or open a project inquiry.':results[0]===services.sales?'Sales consulting is one of our service areas. Explore the section or open a project inquiry.':'Websites and Application Development is one of our service areas. Explore the section or open a project inquiry.',actions:[...results,{...contact,service:results.length===1?results[0].service:undefined}]};
+    if(/\b(case studies|portfolio|examples|work|projects)\b/.test(q))return {text:'You can find the case study layout here. The content is currently illustrative.',actions:[{label:'View case studies',target:'case-studies'}]};
+    if(/\b(reviews?|testimonials?|feedback)\b/.test(q))return {text:'The website includes a review section. Testimonials are samples for this design demo.',actions:[{label:'View reviews',target:'reviews'}]};
+    if(/\b(team|staff|people|employees)\b/.test(q))return {text:'You can explore the team gallery. The portraits and bios are placeholders for now.',actions:[{label:'Meet the team',target:'team'}]};
+    return {text:'I can help you navigate Custom CRM, Sales Consulting, Websites and Application Development, our team, reviews, and the contact form. I’m a demo guide, so I can’t answer every question yet.',actions:[contact]};
+  }
+  async function send(value){
+    const question=value.trim().slice(0,350);if(!question)return;
+    message(question,true);input.value='';
+    try{const reply=await respondLocally(question);message(reply.text,false,reply.actions||[]);}catch{message('I couldn’t answer that. You can use the contact section.',false,[contact]);}
+  }
+  launcher.addEventListener('click',()=>setOpen(panel.hidden));
+  close.addEventListener('click',()=>setOpen(false));
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();setOpen(false);}});
+  form.addEventListener('submit',e=>{e.preventDefault();send(input.value);});
+  root.querySelectorAll('[data-topic]').forEach(btn=>btn.addEventListener('click',()=>send(btn.dataset.topic)));
+})();
+</script>
+</body></html>

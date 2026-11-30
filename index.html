@@ -298,6 +298,48 @@ body.motion-off #global-search-toggle .search-icon,body.motion-off .global-searc
 @media(prefers-reduced-motion:reduce){#case-results .case-card.case-enter,#case-detail-dialog[open],#case-detail-dialog[open]::backdrop{animation:none!important}.case-art svg,.case-view svg,.case-nav svg,#case-detail-close svg,#case-detail-contact svg,#case-progress::after{transition:none!important;transform:none!important}}
 body.motion-off #case-results .case-card.case-enter,body.motion-off #case-detail-dialog[open],body.motion-off #case-detail-dialog[open]::backdrop{animation:none!important}
 body.motion-off .case-art svg,body.motion-off .case-view svg,body.motion-off .case-nav svg,body.motion-off #case-detail-close svg,body.motion-off #case-detail-contact svg,body.motion-off #case-progress::after{transition:none!important;transform:none!important}
+
+/* Case gallery motion finale — independent artwork and content layers preserve scroll snap. */
+.case-card .case-art,.case-card .case-card-content{position:relative}
+.case-card .case-art::before,#case-detail-art::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#b3df2715 43%,#d3f96380 49%,transparent 56%);transform:translateX(-125%);opacity:0}
+.case-card .case-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--case-x,50%) var(--case-y,50%),#b3df2738,transparent 60%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+.case-card:hover .case-art::after,.case-card:focus-within .case-art::after{opacity:1}
+.case-card .case-art svg>g,#case-detail-art svg>g{transform-box:fill-box;transform-origin:center}
+.case-card .case-art svg{will-change:auto}
+.case-card:hover .case-art svg,.case-card:focus-within .case-art svg{transform:scale(1.09) translate(var(--case-dx,0px),var(--case-dy,0px))}
+.case-card .case-art svg>g{transition:transform .75s cubic-bezier(.16,1,.3,1)}
+.case-card:hover .case-art svg>g{transform:scale(1.035)}
+.case-motion-ready .case-card.case-in-view .case-art{animation:case-art-reveal .86s cubic-bezier(.16,1,.3,1) var(--gallery-delay,0ms) both}
+.case-motion-ready .case-card.case-in-view .case-art svg>g{animation:case-art-assemble 1.15s cubic-bezier(.16,1,.3,1) var(--gallery-delay,0ms) both}
+.case-motion-ready .case-card.case-in-view .case-art::before{animation:case-art-scan 1.2s cubic-bezier(.16,1,.3,1) var(--gallery-delay,0ms) both}
+.case-motion-ready .case-card.case-in-view .case-tags{animation:case-content-rise .55s cubic-bezier(.16,1,.3,1) calc(var(--gallery-delay,0ms) + 160ms) both}
+.case-motion-ready .case-card.case-in-view h3{animation:case-title-reveal .75s cubic-bezier(.16,1,.3,1) calc(var(--gallery-delay,0ms) + 220ms) both}
+.case-motion-ready .case-card.case-in-view .case-view{animation:case-content-rise .55s cubic-bezier(.16,1,.3,1) calc(var(--gallery-delay,0ms) + 340ms) both}
+@keyframes case-art-reveal{from{clip-path:inset(0 100% 0 0);opacity:.25}to{clip-path:inset(0);opacity:1}}
+@keyframes case-art-assemble{from{opacity:0;transform:translateX(18px) scale(1.23);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes case-art-scan{0%{opacity:0;transform:translateX(-125%)}25%{opacity:.8}75%{opacity:.65}100%{opacity:0;transform:translateX(125%)}}
+@keyframes case-content-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes case-title-reveal{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(14px);filter:blur(3px)}to{opacity:1;clip-path:inset(0);transform:none;filter:none}}
+.case-nav button{position:relative;overflow:hidden}
+.case-nav button:not(:disabled):active{transform:scale(.93)}
+#case-progress::after{box-shadow:0 0 12px #b3df2770}
+#case-detail-dialog[open] #case-detail-art{animation:case-art-reveal .82s cubic-bezier(.16,1,.3,1) .09s both}
+#case-detail-dialog[open] #case-detail-art svg>g{animation:case-art-assemble 1s cubic-bezier(.16,1,.3,1) .12s both}
+#case-detail-dialog[open] #case-detail-art::before{animation:case-art-scan 1.15s cubic-bezier(.16,1,.3,1) .12s both}
+#case-detail-dialog[open] #case-detail-tags{animation:case-content-rise .55s cubic-bezier(.16,1,.3,1) .19s both}
+#case-detail-dialog[open] #case-detail-title{animation:case-title-reveal .75s cubic-bezier(.16,1,.3,1) .25s both}
+#case-detail-dialog[open] #case-detail-body{animation:case-content-rise .6s cubic-bezier(.16,1,.3,1) .36s both}
+#case-detail-dialog[open] .case-detail-actions{animation:case-content-rise .6s cubic-bezier(.16,1,.3,1) .43s both}
+#case-detail-dialog[open].case-closing{animation:elo-search-close .22s ease-in both;pointer-events:none}
+#case-detail-dialog[open].case-closing::backdrop{animation:elo-backdrop-out .22s ease both}
+@media(prefers-reduced-motion:reduce){
+ .case-motion-ready .case-card.case-in-view .case-art,.case-motion-ready .case-card.case-in-view .case-art svg>g,.case-motion-ready .case-card.case-in-view .case-art::before,.case-motion-ready .case-card.case-in-view .case-tags,.case-motion-ready .case-card.case-in-view h3,.case-motion-ready .case-card.case-in-view .case-view,#case-detail-dialog[open] #case-detail-art,#case-detail-dialog[open] #case-detail-art svg>g,#case-detail-dialog[open] #case-detail-art::before,#case-detail-dialog[open] #case-detail-tags,#case-detail-dialog[open] #case-detail-title,#case-detail-dialog[open] #case-detail-body,#case-detail-dialog[open] .case-detail-actions{animation:none!important}
+ .case-card .case-art::after,.case-card .case-art svg>g,.case-nav button{transition:none!important;transform:none!important}
+ .case-card .case-art::after{opacity:0!important}
+}
+body.motion-off .case-motion-ready .case-card.case-in-view .case-art,body.motion-off .case-motion-ready .case-card.case-in-view .case-art svg>g,body.motion-off .case-motion-ready .case-card.case-in-view .case-art::before,body.motion-off .case-motion-ready .case-card.case-in-view .case-tags,body.motion-off .case-motion-ready .case-card.case-in-view h3,body.motion-off .case-motion-ready .case-card.case-in-view .case-view,body.motion-off #case-detail-dialog[open] #case-detail-art,body.motion-off #case-detail-dialog[open] #case-detail-art svg>g,body.motion-off #case-detail-dialog[open] #case-detail-art::before,body.motion-off #case-detail-dialog[open] #case-detail-tags,body.motion-off #case-detail-dialog[open] #case-detail-title,body.motion-off #case-detail-dialog[open] #case-detail-body,body.motion-off #case-detail-dialog[open] .case-detail-actions{animation:none!important}
+body.motion-off .case-card .case-art::after,body.motion-off .case-card .case-art svg>g,body.motion-off .case-nav button{transition:none!important;transform:none!important}
+body.motion-off .case-card .case-art::after{opacity:0!important}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="logo" viewBox="0 0 100 108"><g fill="currentColor"><path d="M0 25h25v25H0zM30 25h25v25H30zM0 55h25v25H0zM30 55h25v25H30zM60 55h25v25H60zM0 85h25v23H0zM30 85h25v23H30zM60 85h25v23H60z"></path></g><path d="M60 0h39v41H60z" fill="#b3df27"></path></symbol></svg>
 <div aria-hidden="true" class="motion-backdrop"><canvas id="hero-field"></canvas></div>
@@ -532,6 +574,31 @@ const matches=(haystack,q)=>terms(q).every(term=>normalize(haystack).includes(te
 const noCaseMotion=()=>document.body.classList.contains('motion-off')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const caseIndex=rows.map(row=>({row,id:row.id,title:row.querySelector('h3').textContent,industry:row.dataset.industry,size:row.dataset.size,body:row.dataset.description}));
 const carousel=by('case-carousel'),prev=by('case-prev'),next=by('case-next'),progress=by('case-progress');
+if('IntersectionObserver' in window){
+ carousel.classList.add('case-motion-ready');
+ const cardObserver=new IntersectionObserver(entries=>{
+  const arriving=entries.filter(e=>e.isIntersecting&&e.intersectionRatio>=.3).sort((a,b)=>a.boundingClientRect.left-b.boundingClientRect.left);
+  arriving.forEach((entry,i)=>{
+   if(!entry.target.classList.contains('case-in-view')){
+    entry.target.style.setProperty('--gallery-delay',Math.min(i,2)*95+'ms');
+    entry.target.classList.add('case-in-view');
+   }
+  });
+  entries.forEach(entry=>{if(!entry.isIntersecting)entry.target.classList.remove('case-in-view');});
+ },{threshold:[0,.3]});
+ rows.forEach(row=>cardObserver.observe(row));
+}
+rows.forEach(row=>{
+ const art=row.querySelector('.case-art');
+ row.addEventListener('pointermove',e=>{
+  if(noCaseMotion()||e.pointerType!=='mouse')return;
+  const b=art.getBoundingClientRect();if(!b.width||!b.height)return;
+  const x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));
+  art.style.setProperty('--case-x',x*100+'%');art.style.setProperty('--case-y',y*100+'%');
+  art.style.setProperty('--case-dx',(x-.5)*-8+'px');art.style.setProperty('--case-dy',(y-.5)*-8+'px');
+ },{passive:true});
+ row.addEventListener('pointerleave',()=>{['--case-x','--case-y','--case-dx','--case-dy'].forEach(p=>art.style.removeProperty(p));});
+});
 function updateCarousel(){
  const max=Math.max(0,track.scrollWidth-track.clientWidth),pos=Math.max(0,Math.min(track.scrollLeft,max));
  prev.disabled=pos<2;next.disabled=max-pos<2;
@@ -563,7 +630,7 @@ prev.addEventListener('click',()=>moveCarousel(-1));next.addEventListener('click
 track.addEventListener('scroll',updateCarousel,{passive:true});
 track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveCarousel(e.key==='ArrowLeft'?-1:1);}});
 window.addEventListener('resize',updateCarousel,{passive:true});if('ResizeObserver' in window)new ResizeObserver(updateCarousel).observe(track);
-const caseDialog=by('case-detail-dialog');let returnFocus=null;
+const caseDialog=by('case-detail-dialog');let returnFocus=null,caseCloseTimer=0;
 function openCase(id){
  const c=caseIndex.find(item=>item.id===id);if(!c)return;
  returnFocus=c.row.querySelector('.case-view');
@@ -571,14 +638,15 @@ function openCase(id){
  const tags=by('case-detail-tags');tags.replaceChildren();
  [c.industry,c.size].forEach(v=>{const span=document.createElement('span');span.textContent=v;tags.append(span);});
  const art=by('case-detail-art');art.replaceChildren(c.row.querySelector('.case-art svg').cloneNode(true));
- if(!caseDialog.open)caseDialog.showModal();by('case-detail-close').focus({preventScroll:true});
+ clearTimeout(caseCloseTimer);caseDialog.classList.remove('case-closing');if(!caseDialog.open)caseDialog.showModal();by('case-detail-close').focus({preventScroll:true});
 }
-function closeCase(){if(caseDialog.open)caseDialog.close();}
+function closeCase(immediate=false){if(!caseDialog.open||caseDialog.classList.contains('case-closing'))return;if(immediate||noCaseMotion()){caseDialog.close();return;}caseDialog.classList.add('case-closing');caseCloseTimer=setTimeout(()=>{caseDialog.close();caseDialog.classList.remove('case-closing');},220);}
 rows.forEach(row=>row.querySelector('.case-view').addEventListener('click',()=>openCase(row.id)));
-by('case-detail-close').addEventListener('click',closeCase);
-caseDialog.addEventListener('close',()=>{if(returnFocus&&!returnFocus.closest('[hidden]'))returnFocus.focus({preventScroll:true});returnFocus=null;});
+by('case-detail-close').addEventListener('click',()=>closeCase());
+caseDialog.addEventListener('cancel',e=>{e.preventDefault();closeCase();});
+caseDialog.addEventListener('close',()=>{clearTimeout(caseCloseTimer);caseDialog.classList.remove('case-closing');if(returnFocus&&!returnFocus.closest('[hidden]'))returnFocus.focus({preventScroll:true});returnFocus=null;});
 caseDialog.addEventListener('click',e=>{if(e.target===caseDialog){const r=caseDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCase();}});
-by('case-detail-contact').addEventListener('click',()=>{returnFocus=null;closeCase();});
+by('case-detail-contact').addEventListener('click',e=>{e.preventDefault();returnFocus=null;closeCase(true);const target=by('contact');history.replaceState(null,'','#contact');target.scrollIntoView({block:'start',behavior:noCaseMotion()?'instant':'smooth'});});
 function navigateCase(id){
  resetCases(false);const target=by(id);if(!target)return;
  const left=target.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;

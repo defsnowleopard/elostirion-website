@@ -50,6 +50,7 @@
   // or the approved GHL widget. Never put API credentials in public HTML.
   async function respondLocally(question){
     const q=question.toLowerCase().trim();
+    if(/\b(academy|training portal|courses?|learning portal|certificates?|learner dashboard)\b/.test(q))return {text:'Explore Elostirion Academy, our interactive training prototype with sample courses, quizzes and locally saved learning progress. No actual account or paid enrollment is required.',actions:[{label:'Explore Academy',url:'academy/#catalog'},{label:'Demo learner login',url:'academy/#login'}]};
     if(/\b(faqs?|frequently asked questions|common questions|onboarding)\b/.test(q))return {text:'Explore our frequently asked questions for answers about services, pricing, onboarding and technology.',actions:[{label:'View FAQs',url:'contact/faqs/'},contact]};
     if(/\b(price|pricing|cost|budget|quote|rates?|how much|estimate)\b/.test(q))return {text:'Explore à la carte services and indicative monthly pricing packages, from Foundation through Enterprise. Final scope and pricing are subject to agreement.',actions:[{label:'Explore pricing',url:'pricing.html'},{label:'Pricing FAQs',url:'contact/faqs/#topic-pricing'},contact]};
     if(/\b(human|person|support|contact|book|meeting|call|appointment|email|phone|talk|help desk)\b/.test(q))return {text:'You can open our project inquiry form from any page. This demo does not send messages or connect to live staff yet.',actions:[contact]};

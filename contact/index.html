@@ -1,1 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=../index.html#contact"><title>Contact Us | Elostirion</title><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"></head><body><main><h1>Contact Us</h1><p><a href="../index.html#contact">Continue to the contact form</a> or <a href="faqs/">browse frequently asked questions</a>.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Elostirion has moved</title>
+<link rel="canonical" href="https://elostirionlabs.com/contact/">
+<script>
+(() => {
+  const source = new URL(location.href);
+  const fragment = source.hash.slice(1);
+  let target = new URL("https://elostirionlabs.com/contact/");
+  const plan = source.searchParams.get("plan");
+  const service = source.searchParams.get("service");
+  if (["Foundation","Essentials","Growth","Intelligence","Enterprise","a-la-carte"].includes(plan)) {
+    target = new URL("/contact/", target);
+    target.searchParams.set("plan", plan);
+  } else if (["compliance","sales-training","product-catalogs-and-ecommerce","software-integrations-and-ai-agents","custom-website","quick-website","custom-project-management","cybersecurity","tech-stack-audits","custom-crm","sales-consulting","websites-and-application-development","build-your-own-tech-package","digital-literacy-and-ai-training","social-media-and-communications-management","digital-advertising"].includes(service)) {
+    target = new URL("/contact/", target);
+    target.searchParams.set("service", service);
+  }
+  // Keep campaign identifiers, never forward legacy form fields.
+  for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","gclid","fbclid","msclkid"]) {
+    const value = source.searchParams.get(key);
+    if (value && value.length <= 512) target.searchParams.set(key, value);
+  }
+  location.replace(target.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://elostirionlabs.com/contact/"></noscript>
+</head>
+<body><main><p>Elostirion has moved. <a href="https://elostirionlabs.com/contact/">Continue to Elostirion</a>.</p></main></body>
+</html>

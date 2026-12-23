@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Elostirion has moved</title>
+<link rel="canonical" href="https://elostirionlabs.com/pricing/">
+<script>
+(() => {
+  const source = new URL(location.href);
+  const fragment = source.hash.slice(1);
+  let target = new URL("https://elostirionlabs.com/pricing/");
+  if (/^[a-z][a-z0-9-]{0,75}$/.test(fragment)) target.hash = fragment;
+  // Keep campaign identifiers, never forward legacy form fields.
+  for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","gclid","fbclid","msclkid"]) {
+    const value = source.searchParams.get(key);
+    if (value && value.length <= 512) target.searchParams.set(key, value);
+  }
+  location.replace(target.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://elostirionlabs.com/pricing/"></noscript>
+</head>
+<body><main><p>Elostirion has moved. <a href="https://elostirionlabs.com/pricing/">Continue to Elostirion</a>.</p></main></body>
+</html>

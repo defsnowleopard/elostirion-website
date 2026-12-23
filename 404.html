@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Elostirion has moved</title>
+<link rel="canonical" href="https://elostirionlabs.com/">
+<script>
+(() => {
+  const source = new URL(location.href);
+  const fragment = source.hash.slice(1);
+  let target = new URL("https://elostirionlabs.com/");
+  const sections = {
+    "contact": "/contact/",
+    "inquiry": "/contact/",
+    "team": "/our-team/",
+    "services": "/services/",
+    "packages": "/services/build-your-own-tech-package/",
+    "reviews": "/#work",
+    "case-studies": "/#work",
+    "development": "/services/websites-and-application-development/",
+    "custom-crm": "/services/custom-crm/",
+    "sales-consulting": "/services/sales-consulting/",
+    "digital-advertising": "/services/digital-advertising/",
+    "social-media-and-communications-management": "/services/social-media-and-communications-management/",
+    "pricing": "/pricing/",
+    "faq": "/contact/faqs/"
+  };
+  if (Object.hasOwn(sections, fragment)) target = new URL(sections[fragment], target);
+  // Keep campaign identifiers, never forward legacy form fields.
+  for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","gclid","fbclid","msclkid"]) {
+    const value = source.searchParams.get(key);
+    if (value && value.length <= 512) target.searchParams.set(key, value);
+  }
+  location.replace(target.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://elostirionlabs.com/"></noscript>
+</head>
+<body><main><p>Elostirion has moved. <a href="https://elostirionlabs.com/">Continue to Elostirion</a>.</p></main></body>
+</html>
